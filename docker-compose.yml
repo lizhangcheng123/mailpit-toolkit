@@ -1,0 +1,15 @@
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"   # SMTP（应用发邮件指向这里）
+      - "8025:8025"   # Web UI + REST API
+    environment:
+      MP_UI_BIND_ADDR: "0.0.0.0:8025"
+      MP_SMTP_BIND_ADDR: "0.0.0.0:1025"
+      # 可选配置：
+      # MP_MAX_MESSAGES: 5000          # 最多保留邮件数（默认无限）
+      # MP_DATABASE: /data/mailpit.db  # 持久化到 SQLite（默认仅内存）
+      # MP_SMTP_AUTH_ACCEPT_ANY: 1     # 接受任意 SMTP 认证

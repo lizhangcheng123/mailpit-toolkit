@@ -1,0 +1,21 @@
+{
+  "name": "mailpit-toolkit",
+  "version": "1.0.0",
+  "description": "Mailpit 邮件测试工具集 — 用于 E2E 测试中的邮件验证",
+  "main": "src/index.ts",
+  "scripts": {
+    "compare-emails": "ts-node src/scripts/compare-emails.ts",
+    "example": "ts-node src/examples/basic-usage.ts"
+  },
+  "dependencies": {
+    "imap-simple": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "ts-node": "^10.9.2"
+  },
+  "keywords": ["mailpit", "e2e", "email-testing", "playwright", "verification-code"],
+  "license": "MIT"
+}
